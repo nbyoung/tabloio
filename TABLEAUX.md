@@ -4,17 +4,18 @@
 
 Legend: `tabloio gates`.
 
-| Id | Task | ❔…🔗 ×0 | 🌍 | 🚀 |
-|---|---|:-:|:-:|:-:|
-| [`07e0`](.tableaux/tasks/07e0.yaml) | **tabloio** |  | 🟢 | 🧑 |
-| [`0a2f`](.tableaux/tasks/0a2f.yaml) | &nbsp;&nbsp;Bootstrap |  |  | ✅ |
-| [`1093`](.tableaux/tasks/1093.yaml) | &nbsp;&nbsp;**Renderers** (5) |  | 🟢 | 🧑 |
-| [`5ca9`](.tableaux/tasks/5ca9.yaml) | &nbsp;&nbsp;Read commands |  | 🟢 | 🧑 |
-| [`b618`](.tableaux/tasks/b618.yaml) | &nbsp;&nbsp;Write commands |  | 🟢 | 🧑 |
-| [`1422`](.tableaux/tasks/1422.yaml) | &nbsp;&nbsp;Snapshot workflow |  | 🟢 | 🧑 |
-| [`e4c7`](.tableaux/tasks/e4c7.yaml) | &nbsp;&nbsp;Agent briefs |  | 🟢 | 🧑 |
+| Id | Task | ❔ | 📝 | 📌 | 🔧 | 📐 | 🧱 | 📏 | 🔗 | 🌍 | 🚀 |
+|---|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| [`07e0`](.tableaux/tasks/07e0.yaml) | **tabloio** |  |  |  |  |  |  |  |  | 🟢 | 🧑 |
+| [`0a2f`](.tableaux/tasks/0a2f.yaml) | &nbsp;&nbsp;Bootstrap |  |  |  |  |  |  |  |  |  | ✅ |
+| [`1093`](.tableaux/tasks/1093.yaml) | &nbsp;&nbsp;**Renderers** (5) |  |  |  |  |  |  |  |  | 🟢 | 🧑 |
+| [`5ca9`](.tableaux/tasks/5ca9.yaml) | &nbsp;&nbsp;Read commands |  |  |  |  |  |  |  |  | 🟢 | 🧑 |
+| [`b618`](.tableaux/tasks/b618.yaml) | &nbsp;&nbsp;Write commands |  |  |  |  |  |  |  |  | 🟢 | 🧑 |
+| [`1422`](.tableaux/tasks/1422.yaml) | &nbsp;&nbsp;Snapshot workflow |  |  |  |  |  |  |  |  | 🟢 | 🧑 |
+| [`e4c7`](.tableaux/tasks/e4c7.yaml) | &nbsp;&nbsp;Agent briefs |  |  |  |  |  |  |  |  | 🟢 | 🧑 |
+| [`5b01`](.tableaux/tasks/5b01.yaml) | &nbsp;&nbsp;Gate conditions in briefs and detail views | ⚪ | 🤖👀 | — | — | 🤖👀 | 🤖 | 🤖 | 🤖 | 🤖👀 | 🧑 |
 
-❔ undefined · 🔗 integrate · 🌍 validate · 🚀 release · 🟢 nominal · ✅ complete · 🧑 a person contributes.
+❔ undefined · 📝 defined · 📌 mockup · 🔧 function · 📐 design · 🧱 implementation · 📏 unit · 🔗 integrate · 🌍 validate · 🚀 release · ⚪ undefined · 🟢 nominal · ✅ complete · 🧑 a person contributes · 🤖 an agent contributes · 👀 a reviewer accepts · — the gate does not apply.
 
 ## Notes
 
@@ -27,5 +28,6 @@ Legend: `tabloio gates`.
 | `b618` | 2026-10-28 | The owner accepted validate in 100cf5e on the checks b618.1 to b618.5 of the validate checklist on a real terminal, and on b618.6, tablotui's use, through the checks 518e.1 to 518e.17 of tablotui's checklist, which the owner passed in tablotui's review abbfb12. The repair of the terminal check (merge e8864c5, decision 17) stands, so standard input from /dev/null or a pipe exits 2 with no plan and no commit without --yes. The field tests ran the five write commands in a scratch clone on the repaired binary and found them committing with --yes, and exit 1 with no commit for a hand the method refuses. |  |
 | `1422` | 2026-10-23 | The tools follow design 1422 under the owner's review (8ebdc09), on 7 of 7 points of the text, T1 to T14 on tabloio v0.2.0 and tablo v0.2.0 with the hook in a median of 66 ms, and the plan valid with the tablo clone mapped; GitHub shows the trunk-only regenerate skipped on the branch push 28444e5, contents write against the default read, the GITHUB\_TOKEN push f5d2558 starting no run, and the deploy key's push 71f5ab7 onto the ruleset-protected main followed by one run at the fixed point |  |
 | `e4c7` | 2026-10-30 | The owner reviews validate in d3e6f76 and the checks of the dispatched brief against the generated one, of the identity and trailers of the agent's commits and of the validator pass; 156 items of work ready on 15 plans each have a brief that holds A1 to A7, its six parts and part 6's reproduction, A1's negative probe holds on every plan, and agents dispatch from generated briefs plus the dispatcher's own lines at waves 3 and 4 |  |
+| `5b01` | 2026-12-06 |  |  |
 
 Command: `tabloio tableau --ref main --window 1 --level glance`
