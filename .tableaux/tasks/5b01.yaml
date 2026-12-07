@@ -1,0 +1,23 @@
+title: Gate conditions in briefs and detail views
+description: >
+  Shows a gate's risk, conditions and guidance where tabloio shows the gate
+  in full: the brief prints the criteria, then the risk, the conditions and
+  the guidance, and the gate definition view shows them at the detail level,
+  while the gates table and the queue line keep the one-line criteria.
+  tabloio reads the fields from tablo's views at language 0.5.0 and prints a
+  project at 0.4.0 as before.
+assignee: noreply@anthropic.com
+references:
+  - { url: https://github.com/nbyoung/tableaux/blob/main/.tableaux/tasks/a0de.yaml, text: "The gate conditions and the views that show them" }
+  - { url: https://github.com/nbyoung/tableaux/blob/main/VIEWS.md#the-brief, text: "The brief" }
+  - { url: https://github.com/nbyoung/tableaux/blob/main/VIEWS.md#gate-definition, text: "The gate definition view" }
+  - { url: https://github.com/nbyoung/tablo/blob/main/.tableaux/tasks/3d4f.yaml, text: "The views that carry the fields" }
+  - { url: .tableaux/tasks/e4c7.yaml, text: "The brief this task extends" }
+  - { url: .tableaux/tasks/e3ed.yaml, text: "The gate definition renderer this task extends" }
+requires:
+  - { subproject: { url: https://github.com/nbyoung/tablo, id: "3d4f" }, from: design, to: design, text: The fields' shape in tablo's views }
+  - { subproject: { url: https://github.com/nbyoung/tablo, id: "3d4f" }, from: implementation, to: implementation, text: The tablo that reads 0.5.0 }
+junctions:
+  mockup:         { applies: false }
+  function:       { applies: false }
+parent: { id: "07e0", order: 7 }
