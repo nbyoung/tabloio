@@ -3,6 +3,7 @@ package cli
 import (
 	"context"
 	"encoding/json"
+	"os"
 	"path/filepath"
 	"reflect"
 	"regexp"
@@ -132,5 +133,34 @@ func TestRealBrief(t *testing.T) {
 		if code, out, errs := runReal(t, "-C", proj, "queue", "--ref", at, "--person", agent, "--brief", c.task, c.gate); code != ExitInvalid || out != "" || errs != c.msg {
 			t.Errorf("%s %s: exit %d, stdout %q, stderr %q", c.task, c.gate, code, out, errs)
 		}
+	}
+}
+
+// TestRealBriefConditions is T11 of design 5b01: pat's brief of b2c9 at
+// design on the corpus entry gate-conditions, from tablo's library, carries
+// the gate's three conditions and one guidance item and renders to the
+// draft's text.
+func TestRealBriefConditions(t *testing.T) {
+	dir := entryCopy(t, "gate-conditions")
+	const person = "pat@example.org"
+	res, err := tabloSource{}.View(context.Background(), Query{Dir: dir, View: "queue", Person: person,
+		Brief: &Brief{Task: "b2c9", Gate: "design"}, Level: "provenance"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := brief.Decode(res.Data.([]byte), brief.Request{Person: person, Task: "b2c9", Gate: "design"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if g := d.Gate; g.Risk == "" || len(g.Conditions) != 3 || len(g.Guidance) != 1 {
+		t.Errorf("the gate's fields: %+v", g)
+	}
+	want, err := os.ReadFile(filepath.Join("..", "..", "brief", "testdata", "conditions-b2c9-design.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	code, out, errs := runReal(t, "-C", dir, "queue", "--person", person, "--brief", "b2c9", "design")
+	if code != ExitOK || errs != "" || out != string(want) {
+		t.Errorf("exit %d, stderr %q, output differs:\n%s", code, errs, firstDifference(out, string(want)))
 	}
 }

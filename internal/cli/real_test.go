@@ -213,64 +213,75 @@ func TestRealMatchesTablo(t *testing.T) {
 		{"history"}, {"history", "--task", id}, {"history", "--ref", "HEAD~1..HEAD"},
 		{"audit"}, {"audit", "--stale", "3"}, {"audit", "--task", id},
 	}
-	var cases [][]string
-	for _, l := range lines {
-		for _, level := range []string{"glance", "detail", "provenance"} {
-			cases = append(cases, append(append([]string(nil), l...), "--level", level))
-		}
-	}
 	src := tabloSource{}
 	skipped := map[string]bool{}
-	for _, l := range cases {
-		argv := append([]string{"-C", dir}, l...)
-		inv, err := invocationOf(argv)
-		if err != nil {
-			t.Fatalf("%v: %v", l, err)
+	compare := func(dir string, lines [][]string) {
+		var cases [][]string
+		for _, l := range lines {
+			for _, level := range []string{"glance", "detail", "provenance"} {
+				cases = append(cases, append(append([]string(nil), l...), "--level", level))
+			}
 		}
-		if inv.Viewer {
-			inv.Query.Person = "nbyoung@nbyoung.com" // the viewer, as Run resolves it
-		}
-		res, err := src.View(context.Background(), inv.Query)
-		if err != nil {
-			t.Errorf("%v: %v", l, err)
-			continue
-		}
-		if res.Data == nil {
-			t.Errorf("%v: no data", l)
-			continue
-		}
-		got := normalise(t, mustMarshal(t, res.Data))
+		for _, l := range cases {
+			argv := append([]string{"-C", dir}, l...)
+			inv, err := invocationOf(argv)
+			if err != nil {
+				t.Fatalf("%v: %v", l, err)
+			}
+			if inv.Viewer {
+				inv.Query.Person = "nbyoung@nbyoung.com" // the viewer, as Run resolves it
+			}
+			res, err := src.View(context.Background(), inv.Query)
+			if err != nil {
+				t.Errorf("%v: %v", l, err)
+				continue
+			}
+			if res.Data == nil {
+				t.Errorf("%v: no data", l)
+				continue
+			}
+			got := normalise(t, mustMarshal(t, res.Data))
 
-		targs := append([]string{"-C", dir}, l...)
-		targs = append(targs, "--json")
-		if inv.Query.View == "audit" {
-			targs = append(targs, "--now", today())
-		}
-		cmd := exec.Command(tablo, targs...)
-		cmd.Env = append(os.Environ(), "GIT_OPTIONAL_LOCKS=0")
-		out, err := cmd.Output()
-		if err != nil {
-			if ee, ok := err.(*exec.ExitError); !ok || ee.ExitCode() != 1 {
+			targs := append([]string{"-C", dir}, l...)
+			targs = append(targs, "--json")
+			if inv.Query.View == "audit" {
+				targs = append(targs, "--now", today())
+			}
+			cmd := exec.Command(tablo, targs...)
+			cmd.Env = append(os.Environ(), "GIT_OPTIONAL_LOCKS=0")
+			out, err := cmd.Output()
+			if err != nil {
+				if ee, ok := err.(*exec.ExitError); !ok || ee.ExitCode() != 1 {
+					t.Errorf("tablo %v: %v", targs, err)
+					continue
+				}
+			}
+			var env struct {
+				Data json.RawMessage `json:"data"`
+			}
+			if err := json.Unmarshal(out, &env); err != nil {
 				t.Errorf("tablo %v: %v", targs, err)
 				continue
 			}
-		}
-		var env struct {
-			Data json.RawMessage `json:"data"`
-		}
-		if err := json.Unmarshal(out, &env); err != nil {
-			t.Errorf("tablo %v: %v", targs, err)
-			continue
-		}
-		want := normalise(t, env.Data)
-		unread := map[string]bool{}
-		if err := agree(got, want, "", unread); err != "" {
-			t.Errorf("%v: Result.Data and tablo's data differ at %s\n tabloio %s\n tablo   %s", l, err, abbreviate(got), abbreviate(want))
-		}
-		for k := range unread {
-			skipped[inv.Query.View+" "+k] = true
+			want := normalise(t, env.Data)
+			unread := map[string]bool{}
+			if err := agree(got, want, "", unread); err != "" {
+				t.Errorf("%v: Result.Data and tablo's data differ at %s\n tabloio %s\n tablo   %s", l, err, abbreviate(got), abbreviate(want))
+			}
+			for k := range unread {
+				skipped[inv.Query.View+" "+k] = true
+			}
 		}
 	}
+	compare(dir, lines)
+
+	// 5b01 T10: the gate's risk, conditions and guidance, and a queue that
+	// holds items, on the corpus entry gate-conditions at language 0.5.0.
+	compare(entryCopy(t, "gate-conditions"), [][]string{
+		{"gates"}, {"gates", "--task", "b2c9"}, {"task", "b2c9"},
+		{"queue", "--person", "pat@example.org"}, {"queue", "--person", "olive@example.org"},
+		{"tableau"}, {"context", "--person", "pat@example.org"},
+	})
 	checkSkippedKeys(t, skipped)
 }
 

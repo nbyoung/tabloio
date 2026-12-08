@@ -18,18 +18,25 @@ const renderTestdata = "../render/testdata"
 
 // handMade names the fixtures no ref of a corpus entry holds: the draft of
 // design e3ed (its T2), the blockage illustration of design a3cc (its T10)
-// and two of the mockup's cases outside its pictures (design 9167, T4).
+// two of the mockup's cases outside its pictures (design 9167, T4) and the
+// two queues of the project design 5b01's defined.sh builds, which no corpus
+// entry holds.
 var handMade = map[string]bool{
 	"gates/draft": true, "blockage/illustration": true,
 	"history/proposal": true, "history/reaffirmed": true,
+	"queue/defined-olive": true, "queue/defined-pat": true,
 }
 
-// auditEntries names the corpus entry of each audit fixture of the rules
-// H2 to H6 (design 9167, T10).
+// auditEntries names the corpus entry of each fixture of the root e4a1 that
+// a corpus entry holds, by view and name: the audit's rules H2 to H6 (design
+// 9167, T10) and the gate conditions of design 5b01 (T9).
 var auditEntries = map[string]string{
-	"corpus-h2": "review-by-non-reviewer", "corpus-h3": "model-mismatch",
-	"corpus-h4": "handoff-inferred", "corpus-h5": "handoff-stale",
-	"corpus-h6": "model-trailer-missing",
+	"audit/corpus-h2": "review-by-non-reviewer", "audit/corpus-h3": "model-mismatch",
+	"audit/corpus-h4": "handoff-inferred", "audit/corpus-h5": "handoff-stale",
+	"audit/corpus-h6":  "model-trailer-missing",
+	"gates/conditions": "gate-conditions", "gates/criteria-alone": "gate-criteria-alone",
+	"gates/raised": "gate-conditions-raised", "gates/raised-before": "gate-conditions-raised",
+	"queue/conditions-pat": "gate-conditions",
 }
 
 // mockupFixture is one fixture of the renderers and the head of its
@@ -318,7 +325,7 @@ func TestRealMockups(t *testing.T) {
 	})
 	t.Run("the audit's rules", func(t *testing.T) {
 		for _, f := range byRoot["e4a1"] {
-			entry, ok := auditEntries[f.name]
+			entry, ok := auditEntries[f.view+"/"+f.name]
 			if !ok {
 				t.Errorf("%s/%s names no corpus entry", f.view, f.name)
 				continue

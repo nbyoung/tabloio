@@ -99,6 +99,12 @@ history lines/*/subject_after/derived
 history lines/*/subject_after/kind
 history lines/*/subject_after/uncommitted
 history lines/*/subject_after/why
+queue items/*/junction/kind
+queue items/*/status/derived
+queue items/*/status/kind
+queue items/*/status/uncommitted
+queue items/*/status/why
+queue items/*/status_commit/parents
 tableau rows/*/cells/*/historical
 tableau rows/*/chain/*/status/derived
 tableau rows/*/chain/*/status/kind
