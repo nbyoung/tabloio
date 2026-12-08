@@ -75,7 +75,7 @@ func TestRealBrief(t *testing.T) {
 		t.Errorf("A3: %+v", j)
 	}
 	// A4: the gate's legend and the status with its symbols and commit.
-	if g := d.Gate; g != (brief.Gate{Key: "integrate", Symbol: "🔗", Name: "Integration", Criteria: "Assembled with neighbouring components", Follows: "plain"}) {
+	if g := d.Gate; !reflect.DeepEqual(g, brief.Gate{Key: "integrate", Symbol: "🔗", Name: "Integration", Criteria: "Assembled with neighbouring components", Follows: "plain"}) {
 		t.Errorf("A4: gate %+v", g)
 	}
 	if s := d.Status; s.Path != ".tableaux/status/e3ed.yaml" || s.Gate != "unit" || s.GateSymbol != "📏" || s.State != "nominal" ||

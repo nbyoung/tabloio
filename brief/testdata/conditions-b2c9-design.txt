@@ -1,0 +1,69 @@
+Brief: b2c9 Leaf at design
+
+This brief stands alone. It is one item of the work queue of pat@example.org
+on main at 8ce7d99, 2026-09-01: work ready.
+
+1. The item
+
+  Task         b2c9 Leaf
+  Gate         📐 design, Design: A model and sufficient tests exist
+  Risk         The solution does not hold across every environment, input
+               and interface, or its parts do not compose
+  Conditions   the reviewer accepts or refuses each
+    1. The design models the composite system's function and performance
+       well enough to implement from
+    2. The design defines the field evaluation criteria that the validation
+       gate applies
+    3. The design names its sources: every externally sourced component,
+       identified and referenced
+  Guidance     advice; it binds no one
+    - Sufficient means a reviewer can derive the implementation and its
+      tests without making a further design decision
+  Contributor  pat@example.org   (the assignee; the junction states none)
+  Reviewer     none
+
+2. The task
+
+  A leaf task with a status.
+
+  Reference: README.md
+  Junction references: none
+  Under: Base
+
+3. The requirements
+
+  Requires: nothing
+  Unblocks: nothing; no task requires b2c9
+
+4. The status
+
+  📝 defined 🟢 nominal, 2026-09-01, olive@example.org, 8ce7d99
+
+5. The commit you make when done
+
+  Commit your work, as pat@example.org, on a branch off main, and record
+  .tableaux/status/b2c9.yaml there with tabloio record. Do not merge. No one
+  reviews this gate, so the commit that records the status passes it.
+
+  tabloio record writes the file so, with the note on one line, and makes
+  the commit that records it:
+
+    gate: design
+    state: nominal
+    note: <one line that says what the gate now holds>
+
+    tabloio record b2c9 --gate design --state nominal \
+      --note "<one line that says what the gate now holds>" --yes
+
+  Change no file under .tableaux by hand: the command refuses a status the
+  method cannot read, and names the rule.
+
+  The junction states no model: an agent records the model it runs in a
+  Model: trailer, and a person's commit carries none.
+
+  Whoever dispatches you merges the branch.
+
+6. The commands that reproduce this brief and show the task
+
+  tabloio queue --person pat@example.org --ref 8ce7d99 --brief b2c9 design
+  tabloio task b2c9 --ref 8ce7d99

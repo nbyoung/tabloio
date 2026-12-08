@@ -443,6 +443,47 @@ func TestLanguage04(t *testing.T) {
 	has(t, none, "\n  Reviewer     none\n")
 }
 
+// 5b01 T5: the briefs of language 0.5.0, one at design with all three
+// fields and one at the definition gate, render byte for byte.
+func TestLanguage05(t *testing.T) {
+	for _, n := range []string{"conditions-b2c9-design", "defined-a9b0-defined"} {
+		sameText(t, render(t, load(t, n)), golden(t, n+".txt"))
+	}
+	d := load(t, "conditions-b2c9-design")
+	if len(d.Gate.Conditions) != 3 || len(d.Gate.Guidance) != 1 || d.Gate.Risk == "" {
+		t.Errorf("the gate's fields: %+v", d.Gate)
+	}
+}
+
+// 5b01 T6: part 1's rows, each directly before the Contributor row.
+func TestGateRows(t *testing.T) {
+	base := load(t, "e4c7-design")
+	rows := func(f func(g *Gate)) string {
+		return render(t, variant(base, func(d *Data) {
+			d.Gate.Risk, d.Gate.Conditions, d.Gate.Guidance = "", nil, nil
+			f(&d.Gate)
+		}))
+	}
+	has(t, rows(func(g *Gate) { g.Risk = "r" }), "\n  Risk         r\n  Contributor ")
+	has(t, rows(func(g *Gate) { g.Conditions = []string{"", "c"} }),
+		"\n  Conditions   the reviewer accepts or refuses each\n    1.\n    2. c\n  Contributor ")
+	has(t, rows(func(g *Gate) { g.Guidance = []string{"g"} }),
+		"\n  Guidance     advice; it binds no one\n    - g\n  Contributor ")
+	lacks(t, rows(func(g *Gate) {}), "Risk ", "Conditions ", "Guidance ")
+	var ten []string
+	for i := 0; i < 10; i++ {
+		ten = append(ten, strings.TrimSpace(strings.Repeat("alpha beta gamma delta epsilon ", 3)))
+	}
+	out := rows(func(g *Gate) { g.Conditions = ten })
+	has(t, out, "\n    10. alpha beta")
+	for _, l := range strings.Split(out, "\n") {
+		if strings.HasPrefix(l, "        ") && !strings.HasPrefix(l, "         ") && strings.TrimSpace(l) != "" {
+			return
+		}
+	}
+	t.Error("no line of item 10 hangs at column 8")
+}
+
 func TestT12RefForms(t *testing.T) {
 	base := load(t, "e4c7-design")
 	const hash = "4593882"
@@ -538,7 +579,7 @@ func TestStatusLeavesOutEmptyFields(t *testing.T) {
 func outputs(t *testing.T) map[string]string {
 	t.Helper()
 	out := map[string]string{}
-	for _, n := range []string{"e4c7-design", "e9c6-implementation", "c74a-mockup", "nearest-b2c9-release", "waived-b2c9-design"} {
+	for _, n := range []string{"e4c7-design", "e9c6-implementation", "c74a-mockup", "nearest-b2c9-release", "waived-b2c9-design", "conditions-b2c9-design", "defined-a9b0-defined"} {
 		d := load(t, n)
 		out[n] = render(t, d)
 		out[n+"/defined"] = render(t, variant(d, func(d *Data) { d.Gate.Key = "defined" }))

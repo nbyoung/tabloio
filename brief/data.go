@@ -63,13 +63,18 @@ type Task struct {
 
 // Gate is the gate with its legend. Follows is the kind of the task's next
 // applicable junction after this gate: "plain", "recursive", or "" when the
-// gate is the task's last applicable gate.
+// gate is the task's last applicable gate. Risk, Conditions and Guidance
+// are the gate's fields of language 0.5.0, each zero where the gate states
+// none.
 type Gate struct {
-	Key      string `json:"key"`
-	Symbol   string `json:"symbol"`
-	Name     string `json:"name"`
-	Criteria string `json:"criteria"`
-	Follows  string `json:"follows"`
+	Key        string   `json:"key"`
+	Symbol     string   `json:"symbol"`
+	Name       string   `json:"name"`
+	Criteria   string   `json:"criteria"`
+	Risk       string   `json:"risk"`       // "" where the gate states none
+	Conditions []string `json:"conditions"` // in file order; nil where the gate states none
+	Guidance   []string `json:"guidance"`   // in file order; nil where the gate states none
+	Follows    string   `json:"follows"`
 }
 
 // Junction holds the resolved fields, each with the entry that supplies it.

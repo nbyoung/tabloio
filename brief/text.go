@@ -42,6 +42,19 @@ func wrap(text string, indent int) []string {
 	return out
 }
 
+// hang fills text greedily to width after lead, and indents each further
+// line by the lead's width in runes. An empty text gives the lead alone,
+// without its trailing space.
+func hang(lead, text string) []string {
+	n := utf8.RuneCountInString(lead)
+	lines := wrap(text, n)
+	if len(lines) == 0 {
+		return []string{trimRight(lead)}
+	}
+	lines[0] = lead + lines[0][n:]
+	return lines
+}
+
 // short returns the first seven digits of a commit.
 func short(commit string) string {
 	if len(commit) > 7 {
