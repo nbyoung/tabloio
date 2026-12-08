@@ -1,7 +1,9 @@
 # corpus.lock.yaml: the tableaux commit whose corpus the CI job corpus builds
 # and tests against, through corpus.sh fetch. A person moves it, by hand and
 # in a commit of its own, when a test needs a newer umbrella; tooling is the
-# commit the umbrella's tag corpus/tooling names at that commit.
+# commit of the umbrella that the tooling plan's fixtures describe. It trails
+# the umbrella's tag corpus/tooling, which names b678789 since 2026-10-21,
+# until a person draws those fixtures again at the tag.
 repository: https://github.com/nbyoung/tableaux
-commit: 431d2acab95a8cf76ce68f775cdc5d5733026c49
+commit: 92d8eee5c6920a89bda9b0cb3f14deff7792e338
 tooling: 50a373b2857a36e4ef1a754605433943d6bfe324
