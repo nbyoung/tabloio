@@ -199,12 +199,18 @@ type Legend struct {
 	Marks   []Mark   `json:"marks"`
 }
 
-// Gate is one gate of gates.yaml.
+// Gate is one gate of gates.yaml. Risk, Conditions and Guidance are the
+// fields of language 0.5.0: tablo omits each where the gate states none,
+// and every gate of a project before 0.5.0 states none, so each decodes to
+// its zero value there.
 type Gate struct {
-	Key      string `json:"key"`
-	Symbol   string `json:"symbol"`
-	Name     string `json:"name"`
-	Criteria string `json:"criteria"`
+	Key        string   `json:"key"`
+	Symbol     string   `json:"symbol"`
+	Name       string   `json:"name"`
+	Criteria   string   `json:"criteria"`
+	Risk       string   `json:"risk"`       // "" where the gate states none
+	Conditions []string `json:"conditions"` // in file order; nil where the gate states none
+	Guidance   []string `json:"guidance"`   // in file order; nil where the gate states none
 }
 
 // State is one state of gates.yaml.

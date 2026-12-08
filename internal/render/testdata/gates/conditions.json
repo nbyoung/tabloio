@@ -1,0 +1,248 @@
+{
+  "schema": "tablo/1",
+  "command": "gates",
+  "source": {
+    "ref": "main",
+    "dir": ".",
+    "worktree": true,
+    "commit": "8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e",
+    "date": "2026-09-01",
+    "from": null,
+    "trunk": {
+      "name": "main",
+      "resolved": "stated"
+    },
+    "on_trunk": true
+  },
+  "project": {
+    "tableaux": "0.5.0",
+    "root": "e4a1",
+    "title": "Base",
+    "owner": "olive@example.org"
+  },
+  "viewer": {
+    "email": "nbyoung@nbyoung.com",
+    "roles": [
+      "observer"
+    ]
+  },
+  "params": {
+    "task": null,
+    "role": null,
+    "level": "provenance"
+  },
+  "data": {
+    "legend": {
+      "gates": [
+        {
+          "key": "undefined",
+          "symbol": "❔",
+          "name": "Undefined",
+          "criteria": "No one has started work on the definition",
+          "risk": "None; the gate records a need and retires no risk"
+        },
+        {
+          "key": "defined",
+          "symbol": "📝",
+          "name": "Defined",
+          "criteria": "Title, description, assignee and references define the outcome"
+        },
+        {
+          "key": "design",
+          "symbol": "📐",
+          "name": "Design",
+          "criteria": "A model and sufficient tests exist",
+          "risk": "The solution does not hold across every environment, input and interface, or its parts do not compose",
+          "conditions": [
+            "The design models the composite system's function and performance well enough to implement from",
+            "The design defines the field evaluation criteria that the validation gate applies",
+            "The design names its sources: every externally sourced component, identified and referenced"
+          ],
+          "guidance": [
+            "Sufficient means a reviewer can derive the implementation and its tests without making a further design decision"
+          ]
+        },
+        {
+          "key": "release",
+          "symbol": "🚀",
+          "name": "Release",
+          "criteria": "All variants documented and approved",
+          "conditions": [
+            "The released artefacts are exactly the validated ones, identified by version and digest"
+          ]
+        }
+      ],
+      "states": [
+        {
+          "key": "undefined",
+          "symbol": "⚪",
+          "severity": 0,
+          "synopsis": "The work has not yet been defined"
+        },
+        {
+          "key": "nominal",
+          "symbol": "🟢",
+          "severity": 1,
+          "synopsis": "The work is proceeding as expected"
+        },
+        {
+          "key": "stalled",
+          "symbol": "🔴",
+          "severity": 3,
+          "synopsis": "Practically all progress has stalled"
+        },
+        {
+          "key": "complete",
+          "symbol": "✅",
+          "severity": 0,
+          "synopsis": "All deliverables satisfy their requirements"
+        }
+      ],
+      "reasons": [
+        {
+          "key": "blocked",
+          "symbol": "⛔",
+          "synopsis": "An external resource is unavailable",
+          "reserved": false
+        }
+      ],
+      "marks": [
+        {
+          "key": "person",
+          "symbol": "🧑",
+          "meaning": "A person contributes",
+          "junction": "plain"
+        },
+        {
+          "key": "agent",
+          "symbol": "🤖",
+          "meaning": "An agent contributes",
+          "junction": "plain"
+        },
+        {
+          "key": "reviewer",
+          "symbol": "👀",
+          "meaning": "A reviewer accepts",
+          "junction": "plain"
+        },
+        {
+          "key": "subproject",
+          "symbol": "🪆",
+          "meaning": "A subproject does the work",
+          "junction": "recursive"
+        },
+        {
+          "key": "exempt",
+          "symbol": "—",
+          "meaning": "The gate does not apply",
+          "junction": "not_applicable"
+        }
+      ]
+    },
+    "task": null,
+    "for_task": [],
+    "files": [
+      {
+        "path": ".tableaux/gates.yaml",
+        "commit": {
+          "hash": "8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e",
+          "subject": "Commit the gate-conditions entry",
+          "date": "2026-09-01",
+          "author_time": "2026-09-01T12:00:00Z",
+          "author": {
+            "name": "Olive Marsh",
+            "email": "olive@example.org"
+          },
+          "committer": {
+            "name": "Olive Marsh",
+            "email": "olive@example.org"
+          },
+          "parents": [],
+          "trailers": [],
+          "files": [
+            {
+              "path": ".tableaux/gates.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/status/b2c9.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/tasks/b2c9.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/tasks/e4a1.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/version.yaml",
+              "change": "added"
+            }
+          ]
+        }
+      },
+      {
+        "path": ".tableaux/version.yaml",
+        "commit": {
+          "hash": "8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e",
+          "subject": "Commit the gate-conditions entry",
+          "date": "2026-09-01",
+          "author_time": "2026-09-01T12:00:00Z",
+          "author": {
+            "name": "Olive Marsh",
+            "email": "olive@example.org"
+          },
+          "committer": {
+            "name": "Olive Marsh",
+            "email": "olive@example.org"
+          },
+          "parents": [],
+          "trailers": [],
+          "files": [
+            {
+              "path": ".tableaux/gates.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/status/b2c9.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/tasks/b2c9.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/tasks/e4a1.yaml",
+              "change": "added"
+            },
+            {
+              "path": ".tableaux/version.yaml",
+              "change": "added"
+            }
+          ]
+        }
+      }
+    ],
+    "commands": [
+      {
+        "text": "git show 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e:.tableaux/gates.yaml",
+        "comment": ""
+      },
+      {
+        "text": "git show 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e:.tableaux/version.yaml",
+        "comment": ""
+      },
+      {
+        "text": "git log -1 --format='%H %as %an <%ae> / %cn <%ce> %s' 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e -- .tableaux/gates.yaml",
+        "comment": ""
+      },
+      {
+        "text": "git log -1 --format='%H %as %an <%ae> / %cn <%ce> %s' 8ce7d99da260c8a69c9ce7bceb3b72fef2382b3e -- .tableaux/version.yaml",
+        "comment": ""
+      }
+    ]
+  },
+  "diagnostics": []
+}
