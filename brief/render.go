@@ -96,6 +96,31 @@ func title(d Data) []string {
 // junctionRow is one row of the junction values in part 1.
 type junctionRow struct{ label, value, source string }
 
+// gateRows returns the rows of part 1 beneath the gate: its risk, its
+// conditions numbered in file order and its guidance marked by a hyphen,
+// each only where the gate states it. Each text wraps to width under its
+// own first word.
+func gateRows(g Gate) []string {
+	const label = 13
+	var l []string
+	if g.Risk != "" {
+		l = append(l, hang("  "+padRight("Risk", label), g.Risk)...)
+	}
+	if len(g.Conditions) > 0 {
+		l = append(l, "  "+padRight("Conditions", label)+"the reviewer accepts or refuses each")
+		for i, c := range g.Conditions {
+			l = append(l, hang(fmt.Sprintf("    %d. ", i+1), c)...)
+		}
+	}
+	if len(g.Guidance) > 0 {
+		l = append(l, "  "+padRight("Guidance", label)+"advice; it binds no one")
+		for _, c := range g.Guidance {
+			l = append(l, hang("    - ", c)...)
+		}
+	}
+	return l
+}
+
 // partItem returns part 1, the item.
 func partItem(d Data) []string {
 	j, g, tid := d.Junction, d.Gate, d.Task.ID
@@ -105,6 +130,7 @@ func partItem(d Data) []string {
 		fmt.Sprintf("  Task         %s %s", tid, d.Task.Title),
 		fmt.Sprintf("  Gate         %s %s, %s: %s", g.Symbol, g.Key, g.Name, g.Criteria),
 	}
+	l = append(l, gateRows(g)...)
 	rows := []junctionRow{{"Contributor", j.Contributor.Value, sourceLabel(j.Contributor.Source, tid)}}
 	if j.Model.Value != "" {
 		rows = append(rows, junctionRow{"Model", j.Model.Value, sourceLabel(j.Model.Source, tid)})

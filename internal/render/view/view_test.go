@@ -118,3 +118,38 @@ func TestLevel(t *testing.T) {
 		t.Error("out of range marshals")
 	}
 }
+
+// 5b01 T1: the mirror reads a gate's risk, conditions and guidance, and
+// leaves each zero where the key is absent.
+func TestDecodeGateFields(t *testing.T) {
+	v, err := Decode("gates", fixture(t, "gates", "conditions"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	gs := v.Header().Legend.Gates
+	if len(gs) != 4 {
+		t.Fatalf("%d gates, want 4", len(gs))
+	}
+	if g := gs[0]; g.Key != "undefined" || g.Risk == "" || g.Conditions != nil || g.Guidance != nil {
+		t.Errorf("undefined: %+v", g)
+	}
+	d := gs[2]
+	if d.Key != "design" || d.Risk == "" || len(d.Conditions) != 3 || len(d.Guidance) != 1 {
+		t.Fatalf("design: %+v", d)
+	}
+	if !strings.HasPrefix(d.Conditions[0], "The design models") || !strings.Contains(d.Conditions[2], "sources: every") {
+		t.Errorf("design conditions: %q", d.Conditions)
+	}
+	if g := gs[3]; g.Key != "release" || g.Risk != "" || len(g.Conditions) != 1 || g.Guidance != nil {
+		t.Errorf("release: %+v", g)
+	}
+	v, err = Decode("gates", fixture(t, "gates", "draft"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, g := range v.Header().Legend.Gates {
+		if g.Risk != "" || g.Conditions != nil || g.Guidance != nil {
+			t.Errorf("%s states a field in a draft before 0.5.0: %+v", g.Key, g)
+		}
+	}
+}

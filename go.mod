@@ -3,7 +3,7 @@ module github.com/nbyoung/tabloio
 go 1.27
 
 require (
-	github.com/nbyoung/tablo v0.2.0
+	github.com/nbyoung/tablo v0.2.2-0.20261208151155-973fb739a987
 	golang.org/x/term v0.47.0
 	golang.org/x/text v0.42.0
 )

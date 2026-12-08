@@ -94,8 +94,8 @@ func renderText(t testing.TB, c textCase) string {
 // T8 and T9: every text golden file against its rendering, byte for byte.
 func TestTextGolden(t *testing.T) {
 	cases := textCases(t)
-	if len(cases) != 126 {
-		t.Errorf("%d text cases, want 126", len(cases))
+	if len(cases) != 137 {
+		t.Errorf("%d text cases, want 137", len(cases))
 	}
 	for _, c := range cases {
 		t.Run(c.view+"/"+c.name+"."+c.level.String()+c.suffix, func(t *testing.T) {

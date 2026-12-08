@@ -1,0 +1,84 @@
+Brief: a9b0 Planned leaf at defined
+
+This brief stands alone. It is one item of the work queue of pat@example.org
+on main at 7c583a8, 2026-09-02: work ready.
+
+1. The item
+
+  Task         a9b0 Planned leaf
+  Gate         📝 defined, Defined: Title, description, assignee and references define the outcome
+  Risk         Nobody agrees what the task delivers, why, or who answers for
+               it
+  Conditions   the reviewer accepts or refuses each
+    1. The title is a noun phrase that names the main artefact the task
+       delivers or the property it achieves
+    2. The title is short enough to recognise at a glance and specific
+       enough to tell the task apart from every other task in the project
+    3. The description states the outcome, its purpose and its scope,
+       including what lies outside it, well enough that an informed domain
+       expert can specify the mockup and the functional prototype
+    4. The assignee answers for all the task's work, doing it or delegating
+       it through the task's junctions
+    5. The references cite every applicable historical precedent,
+       requirement, design pattern and technical constraint
+    6. The junctions, the task's own or those it inherits, record each gate
+       that does not apply and each gate the task hands to a subproject
+    7. The requirements name every task whose result this task needs
+  Guidance     advice; it binds no one
+    - The description states the outcome, not the method; detail that
+      belongs to the design binds the solution too early
+    - A change to an authorised task by anyone but one of its authorities
+      returns it to proposed (the Tableaux README.md, Proposed and
+      authorised tasks), so a definition that has to change often was not
+      ready
+    - A task with no applicable reference carries none; the condition asks
+      for every reference that applies, not for at least one
+  Contributor  pat@example.org   (the assignee; the junction states none)
+  Reviewer     none
+
+2. The task
+
+  A leaf olive plans for pat to define.
+
+  Reference: README.md
+  Junction references: none
+  Under: Base
+
+3. The requirements
+
+  Requires: nothing
+  Unblocks: nothing; no task requires a9b0
+
+4. The status
+
+  ❔ undefined ⚪ undefined, 2026-09-02, 77cbe1f
+
+5. The commit you make when done
+
+  Commit your work, as pat@example.org, on a branch off main, and record
+  .tableaux/status/a9b0.yaml there with tabloio record. Do not merge.
+  Authorisation stands as the review of defined, so the commit that records
+  the status passes the gate and carries no Reviewed: trailer.
+
+  tabloio record writes the file so, with the note on one line, and makes
+  the commit that records it:
+
+    gate: defined
+    state: nominal
+    note: <one line that says what the gate now holds>
+
+    tabloio record a9b0 --gate defined --state nominal \
+      --note "<one line that says what the gate now holds>" --yes
+
+  Change no file under .tableaux by hand: the command refuses a status the
+  method cannot read, and names the rule.
+
+  The junction states no model: an agent records the model it runs in a
+  Model: trailer, and a person's commit carries none.
+
+  Whoever dispatches you merges the branch.
+
+6. The commands that reproduce this brief and show the task
+
+  tabloio queue --person pat@example.org --ref 7c583a8 --brief a9b0 defined
+  tabloio task a9b0 --ref 7c583a8
