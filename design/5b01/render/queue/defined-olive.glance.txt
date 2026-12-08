@@ -1,0 +1,34 @@
+Contributor work queue
+══════════════════════
+
+*What do I do next?* Base · ref main · person olive@example.org · level glance
+
+Legend: tabloio gates.
+
+4 items: 1 review owed, 2 authorisations owed, 0 work ready, 1 reaffirmation, 0
+work waiting.
+
+┌─────────────────┬──────────────────┬──────────────┬───────┬──────────────────┐
+│ Kind            │ Task             │ Gate         │ Model │ Since            │
+├─────────────────┼──────────────────┼──────────────┼───────┼──────────────────┤
+│ Review owed     │ f7a8 Reviewed    │ 📐 design    │       │ 2026-09-02       │
+│                 │ leaf             │              │       │                  │
+├─────────────────┼──────────────────┼──────────────┼───────┼──────────────────┤
+│ Authorisation   │ c3d4 Proposed    │ ❔ undefined │       │ 2026-09-02       │
+│ owed            │ leaf; proposed;  │              │       │                  │
+│                 │ the deciding     │              │       │                  │
+│                 │ commit is not by │              │       │                  │
+│                 │ an authority     │              │       │                  │
+├─────────────────┼──────────────────┼──────────────┼───────┼──────────────────┤
+│ Authorisation   │ d5e6 Defined     │ 📝 defined   │       │ 2026-09-02       │
+│ owed            │ proposal;        │              │       │                  │
+│                 │ proposed; the    │              │       │                  │
+│                 │ deciding commit  │              │       │                  │
+│                 │ is not by an     │              │       │                  │
+│                 │ authority        │              │       │                  │
+├─────────────────┼──────────────────┼──────────────┼───────┼──────────────────┤
+│ Reaffirmation   │ b2c9 Leaf        │ 📝 defined   │       │ 2026-09-01, 1    │
+│                 │                  │              │       │ day              │
+└─────────────────┴──────────────────┴──────────────┴───────┴──────────────────┘
+
+Command: tabloio queue --person olive@example.org --ref main --level glance --text
