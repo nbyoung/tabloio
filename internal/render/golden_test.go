@@ -42,6 +42,11 @@ var goldens = []golden{
 	{view: "task", name: "weather-9f31", levels: allLevels},
 	{view: "task", name: "weather-c07d", levels: allLevels},
 	{view: "task", name: "weather-3c5d", levels: glanceDetail},
+	// 5b01 T2
+	{view: "gates", name: "conditions", levels: []view.Level{view.Detail, view.Provenance}},
+	{view: "gates", name: "criteria-alone", levels: []view.Level{view.Detail}},
+	{view: "gates", name: "raised", levels: []view.Level{view.Detail}},
+	{view: "gates", name: "raised-before", levels: []view.Level{view.Detail}},
 }
 
 func readFixture(t testing.TB, viewName, name string) view.View {

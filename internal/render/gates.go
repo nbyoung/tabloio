@@ -83,10 +83,67 @@ func (p *page) gatesTable(v *view.Gates) []doc.Block {
 		rows = append(rows, row)
 	}
 	b = append(b, doc.Table{Align: align, Head: head, Rows: rows})
+	if detail {
+		b = append(b, p.gateBlocks(gates)...)
+	}
 	if p.o.Level >= view.Provenance {
 		b = append(b, source(inFile("gates")...))
 	}
 	return b
+}
+
+// gateBlocks gives each gate that states a risk, conditions or guidance a
+// bold line with its criteria and the list of those fields. A gate that
+// states none, as every gate of a project before 0.5.0, gives no block.
+func (p *page) gateBlocks(gates []view.Gate) []doc.Block {
+	var b []doc.Block
+	for _, g := range gates {
+		fields := gateFields(g)
+		if len(fields) == 0 {
+			continue
+		}
+		head := spans(one(doc.Strong(p.gate(g.Key))), p.gateWords(g))
+		b = append(b, para(head...), doc.List{Items: fields})
+	}
+	return b
+}
+
+// gateWords prints what follows a gate's symbol and key on its line:
+// `, <name>: <criteria>`, or `, <name>` for empty criteria. The queue's
+// Gate: line uses it too, unchanged in its bytes.
+func (p *page) gateWords(g view.Gate) []doc.Inline {
+	out := one(txt(", " + g.Name))
+	if g.Criteria != "" {
+		out = append(out, txt(": "+g.Criteria))
+	}
+	return out
+}
+
+// gateFields returns the lines of a gate's risk, conditions and guidance,
+// each only where the gate states it: `Risk: <risk>`; `Conditions:` over a
+// numbered list in file order; `Guidance:` over a bulleted list. A gate
+// that states none, as every gate of a project before 0.5.0, gives none.
+func gateFields(g view.Gate) []doc.Item {
+	var out []doc.Item
+	if g.Risk != "" {
+		out = append(out, doc.Item{Text: one(txt("Risk: " + g.Risk))})
+	}
+	if len(g.Conditions) > 0 {
+		out = append(out, fieldList("Conditions:", true, g.Conditions))
+	}
+	if len(g.Guidance) > 0 {
+		out = append(out, fieldList("Guidance:", false, g.Guidance))
+	}
+	return out
+}
+
+// fieldList makes the item `<label>` over a list of texts, each one text.
+func fieldList(label string, ordered bool, texts []string) doc.Item {
+	l := doc.List{Ordered: ordered}
+	for _, t := range texts {
+		l.Items = append(l.Items, doc.Item{Text: one(txt(t))})
+	}
+	return doc.Item{Text: one(txt(label)), Blocks: []doc.Block{l}}
 }
 
 // forTask prints how one task's junction expands a gate: `Applies`,

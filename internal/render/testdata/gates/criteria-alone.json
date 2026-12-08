@@ -1,0 +1,133 @@
+{
+  "schema": "tablo/1",
+  "command": "gates",
+  "source": {
+    "ref": "main",
+    "dir": ".",
+    "worktree": true,
+    "commit": "a1315170906ce3a9e5bbdacc11476752dd7660fd",
+    "date": "2026-09-01",
+    "from": null,
+    "trunk": {
+      "name": "main",
+      "resolved": "stated"
+    },
+    "on_trunk": true
+  },
+  "project": {
+    "tableaux": "0.5.0",
+    "root": "e4a1",
+    "title": "Base",
+    "owner": "olive@example.org"
+  },
+  "viewer": {
+    "email": "nbyoung@nbyoung.com",
+    "roles": [
+      "observer"
+    ]
+  },
+  "params": {
+    "task": null,
+    "role": null,
+    "level": "detail"
+  },
+  "data": {
+    "legend": {
+      "gates": [
+        {
+          "key": "undefined",
+          "symbol": "❔",
+          "name": "Undefined",
+          "criteria": "No one has started work on the definition"
+        },
+        {
+          "key": "defined",
+          "symbol": "📝",
+          "name": "Defined",
+          "criteria": "Title, description, assignee and references exist"
+        },
+        {
+          "key": "design",
+          "symbol": "📐",
+          "name": "Design",
+          "criteria": "A model and sufficient tests exist"
+        },
+        {
+          "key": "release",
+          "symbol": "🚀",
+          "name": "Release",
+          "criteria": "All variants documented and approved"
+        }
+      ],
+      "states": [
+        {
+          "key": "undefined",
+          "symbol": "⚪",
+          "severity": 0,
+          "synopsis": "The work has not yet been defined"
+        },
+        {
+          "key": "nominal",
+          "symbol": "🟢",
+          "severity": 1,
+          "synopsis": "The work is proceeding as expected"
+        },
+        {
+          "key": "stalled",
+          "symbol": "🔴",
+          "severity": 3,
+          "synopsis": "Practically all progress has stalled"
+        },
+        {
+          "key": "complete",
+          "symbol": "✅",
+          "severity": 0,
+          "synopsis": "All deliverables satisfy their requirements"
+        }
+      ],
+      "reasons": [
+        {
+          "key": "blocked",
+          "symbol": "⛔",
+          "synopsis": "An external resource is unavailable",
+          "reserved": false
+        }
+      ],
+      "marks": [
+        {
+          "key": "person",
+          "symbol": "🧑",
+          "meaning": "A person contributes",
+          "junction": "plain"
+        },
+        {
+          "key": "agent",
+          "symbol": "🤖",
+          "meaning": "An agent contributes",
+          "junction": "plain"
+        },
+        {
+          "key": "reviewer",
+          "symbol": "👀",
+          "meaning": "A reviewer accepts",
+          "junction": "plain"
+        },
+        {
+          "key": "subproject",
+          "symbol": "🪆",
+          "meaning": "A subproject does the work",
+          "junction": "recursive"
+        },
+        {
+          "key": "exempt",
+          "symbol": "—",
+          "meaning": "The gate does not apply",
+          "junction": "not_applicable"
+        }
+      ]
+    },
+    "task": null,
+    "for_task": []
+  },
+  "diagnostics": []
+}

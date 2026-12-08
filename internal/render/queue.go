@@ -255,12 +255,9 @@ func (p *page) queueItem(it view.QueueItem) []doc.Block {
 	add := func(x doc.Item) { l.Items = append(l.Items, x) }
 
 	if g, ok := p.legendGate(it.Gate); ok {
-		text := spans(p.gate(it.Gate), one(txt(", "+g.Name)))
-		if g.Criteria != "" {
-			text = append(text, txt(": "+g.Criteria))
-		}
-		add(queueLine("Gate:", text))
+		add(queueLine("Gate:", spans(p.gate(it.Gate), p.gateWords(g))))
 	}
+	p.queueFields(it, add)
 	if j := it.Junction; j != nil {
 		p.queueJunction(it, j, add)
 	}
@@ -306,6 +303,37 @@ func (p *page) queueItem(it view.QueueItem) []doc.Block {
 		b = append(b, l)
 	}
 	return b
+}
+
+// queueFields adds the risk, the conditions and the guidance of the gate an
+// item reaches (VIEWS.md, Contributor work queue, detail): for a review owed,
+// work ready and work waiting, the item's own gate; for an authorisation
+// owed, the definition gate, the legend's second, under an `Authorises:`
+// line unless it is the item's own gate; for a reaffirmation, none.
+func (p *page) queueFields(it view.QueueItem, add func(doc.Item)) {
+	g, ok := p.legendGate(it.Gate)
+	switch it.Kind {
+	case "reaffirmation":
+		return
+	case "authorisation":
+		gates := p.h.Legend.Gates
+		if len(gates) < 2 {
+			return
+		}
+		if d := gates[1]; !ok || d.Key != g.Key {
+			g = d
+			if len(gateFields(g)) > 0 {
+				add(queueLine("Authorises:", spans(p.gate(g.Key), p.gateWords(g))))
+			}
+		}
+	default:
+		if !ok {
+			return
+		}
+	}
+	for _, f := range gateFields(g) {
+		add(f)
+	}
 }
 
 // legendGate finds a gate of the legend by its key.

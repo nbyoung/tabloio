@@ -19,6 +19,10 @@ var queueGoldens = []statusGolden{
 	{"queue", "review-owed", glanceDetail},
 	{"queue", "waiting", glanceDetail},
 	{"queue", "weather-ada", glanceDetail},
+	// 5b01 T3
+	{"queue", "conditions-pat", glanceDetail},
+	{"queue", "defined-olive", glanceDetail},
+	{"queue", "defined-pat", glanceDetail},
 }
 
 func TestQueueGolden(t *testing.T) { runStatusGoldens(t, queueGoldens) }
@@ -191,6 +195,52 @@ func TestQueueCauses(t *testing.T) {
 	} {
 		if got := plain(p.queueCause(c.it)); got != c.want {
 			t.Errorf("%s %+v: %q, want %q", c.it.Kind, c.it.Causes, got, c.want)
+		}
+	}
+}
+
+// itemBlock returns the detail text of the queue item for one task, from its
+// bold line to the next.
+func itemBlock(t *testing.T, md, task string) string {
+	t.Helper()
+	i := strings.Index(md, "**`"+task+"`")
+	if i < 0 {
+		t.Fatalf("no item for %s", task)
+	}
+	rest := md[i:]
+	if j := strings.Index(rest[3:], "\n**`"); j >= 0 {
+		rest = rest[:j+3]
+	}
+	return rest
+}
+
+// 5b01 T4: each kind of item takes the fields of the gate it reaches, and a
+// glance holds none.
+func TestQueueKindFields(t *testing.T) {
+	v := readFixture(t, "queue", "defined-olive")
+	md := renderString(t, v, Options{Level: view.Detail})
+	if b := itemBlock(t, md, "f7a8"); !strings.Contains(b, "- Risk: The solution does not hold") || strings.Contains(b, "Authorises:") {
+		t.Errorf("review owed:\n%s", b)
+	}
+	b := itemBlock(t, md, "c3d4")
+	if !strings.Contains(b, "- Authorises: 📝 defined, Defined: ") || strings.Count(b, "\n  ") < 7 || !strings.Contains(b, "  7. The requirements name") {
+		t.Errorf("authorisation at undefined:\n%s", b)
+	}
+	if b := itemBlock(t, md, "d5e6"); strings.Contains(b, "Authorises:") || !strings.Contains(b, "- Conditions:") {
+		t.Errorf("authorisation at defined:\n%s", b)
+	}
+	if b := itemBlock(t, md, "b2c9"); strings.Contains(b, "Risk:") || strings.Contains(b, "Conditions:") {
+		t.Errorf("reaffirmation:\n%s", b)
+	}
+	w := readFixture(t, "queue", "defined-pat")
+	md = renderString(t, w, Options{Level: view.Detail})
+	if strings.Count(md, "- Conditions:") < 4 {
+		t.Errorf("defined-pat holds too few conditions:\n%s", md)
+	}
+	for _, f := range []string{"defined-olive", "defined-pat", "conditions-pat"} {
+		gl := renderString(t, readFixture(t, "queue", f), Options{Level: view.Glance})
+		if strings.Contains(gl, "Risk:") || strings.Contains(gl, "Conditions:") {
+			t.Errorf("%s glance holds a field", f)
 		}
 	}
 }
