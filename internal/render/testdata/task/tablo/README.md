@@ -2,8 +2,8 @@
 
 The JSON files here are tablo's golden data of the `task` view, copied
 unchanged from `github.com/nbyoung/tablo` at commit
-`21d423c4bdc1323125f2fffc41133435ea010764`, the module version
-`v0.2.0` that `go.mod` requires; each file
+`df598efea8227646d468e2ba724dd752c1583b11`, the module version
+`v0.3.0` that `go.mod` requires; each file
 there equals its copy here byte for byte. Each holds the `data` of one
 envelope: the view of the corpus entry `weather-station` at `main`.
 
