@@ -1,3 +1,3 @@
-gate: unit
+gate: integrate
 state: nominal
-note: T1 to T12 pass on this host plain and with TABLEAUX_CORPUS, TABLEAUX_DIR and TABLO_CORPUS set from corpus.sh fetch at 92d8eee with no skip under the variables and no golden redrawn; none waits for a later gate; integrate needs tablo 973fb73 as the pin and tableaud 4a42 at 27ae5e2 against these types
+note: The task assembles with tablo 973fb73 as the pin, tableaud 27ae5e2 at its tabloio pin ed93f69 and at this tip, and tablotui b7cf0d1 with tabloio replaced; validate needs the owner's reading of the brief and the detail views of a project at 0.5.0 through the released tools at plan T9
