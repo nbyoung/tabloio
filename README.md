@@ -94,7 +94,7 @@ jobs:
         with:
           fetch-depth: 0          # history: authorisation, reviews, dates
           submodules: recursive   # pins: recursive junctions read subprojects
-      - uses: nbyoung/tabloio/snapshot@v0.2.0
+      - uses: nbyoung/tabloio/snapshot@v0.3.0
 ```
 
 Every push and pull request runs `tablo validate` and annotates each
